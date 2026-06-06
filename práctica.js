@@ -132,3 +132,38 @@ if (age < 2) {
 } else {
     alert("Anciano");
 }
+
+//FOR
+// Pregunta 19 - Array con 5 palabras y recorrerlo con for mostrando alertas
+let palabras = ["casa", "perro", "auto", "libro", "mesa"];
+
+for (let i = 0; i < palabras.length; i++) {
+    alert(palabras[i]);
+}
+
+
+// Pregunta 20 - Capitalizar la primera letra de cada palabra y mostrar alerta
+for (let i = 0; i < palabras.length; i++) {
+    palabras[i] = palabras[i].substring(0, 1).toUpperCase() + palabras[i].substring(1).toLowerCase();
+    alert(palabras[i]);
+}
+
+
+// Pregunta 21 - Variable sentence que acumula todas las palabras del array
+let sentence = "";
+
+for (let i = 0; i < palabras.length; i++) {
+    sentence = sentence + palabras[i] + " ";
+}
+
+alert(sentence); // "Casa Perro Auto Libro Mesa "
+
+
+// Pregunta 22 - Array vacío que se llena con los números de cada repetición (0 al 9)
+let numerosArray = [];
+
+for (let i = 0; i < 10; i++) {
+    numerosArray.push(i);
+}
+
+console.log(numerosArray); // [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
