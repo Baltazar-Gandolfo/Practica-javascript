@@ -20,7 +20,6 @@ let sumaLargos = palabra1.length + palabra2.length;
 console.log(sumaLargos); // 22
 
 //STRINGS
-
 // Pregunta 4 - Convertir string a mayúsculas con toUpperCase
 let texto4 = "hola mundo js";
 let mayusculas = texto4.toUpperCase();
@@ -60,3 +59,46 @@ let palabra9_2 = texto9.substring(posEspacio9 + 1, posEspacio9 + 2).toUpperCase(
 
 let resultado9 = palabra9_1 + " " + palabra9_2;
 console.log(resultado9); // "Javascript Programacion"
+
+//ARRAYS
+// Array base que se usa en todos los ejercicios
+let meses = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+
+
+// Pregunta 10 - Mostrar los meses 5 y 11 (índice 4 y 10)
+console.log(meses[4]);  // "Mayo"
+console.log(meses[10]); // "Noviembre"
+
+
+// Pregunta 11 - Ordenar el array alfabéticamente
+let mesesOrdenados = [...meses].sort();
+console.log(mesesOrdenados);
+
+
+// Pregunta 12 - Agregar un elemento al principio y al final
+meses.unshift("MesAntes");
+meses.push("MesDespues");
+console.log(meses);
+
+
+// Pregunta 13 - Quitar un elemento del principio y del final
+meses.shift();
+meses.pop();
+console.log(meses);
+
+
+// Pregunta 14 - Invertir el orden del array
+let mesesInvertidos = [...meses].reverse();
+console.log(mesesInvertidos);
+
+
+// Pregunta 15 - Unir todos los elementos en un string separado por guión
+let mesesUnidos = meses.join("-");
+console.log(mesesUnidos);
+// "Enero-Febrero-Marzo-Abril-Mayo-Junio-Julio-Agosto-Septiembre-Octubre-Noviembre-Diciembre"
+
+
+// Pregunta 16 - Copia del array desde Mayo (índice 4) hasta Noviembre (índice 10)
+let mayoANoviembre = meses.slice(4, 11);
+console.log(mayoANoviembre);
+// ["Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre"]
