@@ -18,3 +18,45 @@ let palabra1 = "JavaScript";
 let palabra2 = "Programacion";
 let sumaLargos = palabra1.length + palabra2.length;
 console.log(sumaLargos); // 22
+
+//STRINGS
+
+// Pregunta 4 - Convertir string a mayúsculas con toUpperCase
+let texto4 = "hola mundo js";
+let mayusculas = texto4.toUpperCase();
+console.log(mayusculas); // "HOLA MUNDO JS"
+
+
+// Pregunta 5 - Obtener los primeros 5 caracteres con substring
+let texto5 = "programacion";
+let primerosCinco = texto5.substring(0, 5);
+console.log(primerosCinco); // "progr"
+
+
+// Pregunta 6 - Obtener los últimos 3 caracteres con substring
+let texto6 = "programacion";
+let ultimosTres = texto6.substring(texto6.length - 3);
+console.log(ultimosTres); // "ion"
+
+
+// Pregunta 7 - Primera letra en mayúscula y el resto en minúscula
+let texto7 = "jAVASCRIPT";
+let capitalizado = texto7.substring(0, 1).toUpperCase() + texto7.substring(1).toLowerCase();
+console.log(capitalizado); // "Javascript"
+
+
+// Pregunta 8 - Encontrar la posición del primer espacio con indexOf
+let texto8 = "hola mundo javascript";
+let posEspacio = texto8.indexOf(" ");
+console.log(posEspacio); // 4
+
+
+// Pregunta 9 - Capitalizar la primera letra de cada palabra
+let texto9 = "javascript programacion";
+let posEspacio9 = texto9.indexOf(" ");
+
+let palabra9_1 = texto9.substring(0, 1).toUpperCase() + texto9.substring(1, posEspacio9).toLowerCase();
+let palabra9_2 = texto9.substring(posEspacio9 + 1, posEspacio9 + 2).toUpperCase() + texto9.substring(posEspacio9 + 2).toLowerCase();
+
+let resultado9 = palabra9_1 + " " + palabra9_2;
+console.log(resultado9); // "Javascript Programacion"
