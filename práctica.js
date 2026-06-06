@@ -108,9 +108,9 @@ console.log(mayoANoviembre);
 let numeroAleatorio = Math.random();
 
 if (numeroAleatorio >= 0.5) {
-    alert("Mayor que 0,5");
+    alert("Greater than 0,5");
 } else {
-    alert("Menor que 0,5");
+    alert("Lower than 0,5");
 }
 
 
@@ -167,3 +167,72 @@ for (let i = 0; i < 10; i++) {
 }
 
 console.log(numerosArray); // [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+//FUNCTIONS
+// Pregunta 23 - Función suma básica
+function suma(a, b) {
+    return a + b;
+}
+
+let resultadoSuma = suma(5, 3);
+console.log(resultadoSuma); // 8
+
+
+// Pregunta 24 - Función suma con validación de tipo número
+function suma(a, b) {
+    if (isNaN(a) || isNaN(b)) {
+        alert("Uno de los parámetros tiene error");
+        return NaN;
+    }
+    return a + b;
+}
+
+let resultadoSuma = suma(5, "hola");
+console.log(resultadoSuma); // NaN
+
+
+// Pregunta 25 - Función validateInteger
+function validateInteger(numero) {
+    return Number.isInteger(numero);
+}
+
+console.log(validateInteger(5));   // true
+console.log(validateInteger(5.3)); // false
+
+
+// Pregunta 26 - Función suma con validación de enteros
+function suma(a, b) {
+    if (isNaN(a) || isNaN(b)) {
+        alert("Uno de los parámetros tiene error");
+        return NaN;
+    }
+    if (!Number.isInteger(a) || !Number.isInteger(b)) {
+        alert("Uno de los parámetros tiene decimales, se redondeará el resultado");
+        return Math.round(a + b);
+    }
+    return a + b;
+}
+
+let resultadoSuma = suma(5.7, 3.2);
+console.log(resultadoSuma); // 9
+
+
+// Pregunta 27 - Validación de enteros extraída en función separada
+function validateInteger(numero) {
+    return Number.isInteger(numero);
+}
+
+function suma(a, b) {
+    if (isNaN(a) || isNaN(b)) {
+        alert("Uno de los parámetros tiene error");
+        return NaN;
+    }
+    if (!validateInteger(a) || !validateInteger(b)) {
+        alert("Uno de los parámetros tiene decimales, se redondeará el resultado");
+        return Math.round(a + b);
+    }
+    return a + b;
+}
+
+let resultadoSuma = suma(4, 6);
+console.log(resultadoSuma); // 10
