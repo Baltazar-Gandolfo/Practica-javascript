@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de distancia entre dos puntos</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f0f0f0;
+    margin: 0;
+    padding: 30px 15px;
+    color: #222;
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 22px;
+    margin-bottom: 25px;
+    color: #2b2b2b;
+  }
+
+  .panel {
+    max-width: 700px;
+    margin: 0 auto;
+    background-color: #e0e0e0;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  }
+
+  .fila {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+  }
+
+  .columna-izquierda {
+    flex: 1 1 280px;
+  }
+
+  .columna-derecha {
+    flex: 0 0 220px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  label {
+    font-size: 15px;
+  }
+
+  select {
+    font-size: 14px;
+    padding: 3px 6px;
+    margin-left: 5px;
+  }
+
+  .punto {
+    margin: 14px 0;
+    font-size: 15px;
+  }
+
+  .punto span.etiqueta {
+    display: inline-block;
+    width: 18px;
+    font-weight: bold;
+  }
+
+  .coord-input {
+    width: 55px;
+    padding: 5px 6px;
+    margin: 0 3px;
+    border: 1px solid #999;
+    border-radius: 3px;
+    font-size: 14px;
+    text-align: center;
+  }
+
+  .coord-input.error {
+    border-color: #cc0000;
+    background-color: #fdeaea;
+  }
+
+  button#btnCalcular {
+    display: block;
+    margin: 25px auto 0 auto;
+    padding: 10px 20px;
+    font-size: 15px;
+    background-color: #ffffff;
+    border: 1px solid #888;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  button#btnCalcular:hover {
+    background-color: #f5f5f5;
+  }
+
+  /* Caja con la imagen del segmento AB */
+  .grafico {
+    background-color: #fafafa;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    width: 200px;
+    height: 160px;
+    padding: 10px;
+  }
+
+  /* Mensajes de error de validación */
+  #mensajeError {
+    margin-top: 18px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    background-color: #fbe2e2;
+    border: 1px solid #d98a8a;
+    color: #7a1f1f;
+    font-size: 14px;
+    display: none;
+  }
+
+  /* Caja de resultado, estilo igual al de la consigna */
+  #resultadoBox {
+    max-width: 700px;
+    margin: 20px auto 0 auto;
+    border: 1px solid #6fa84f;
+    border-radius: 6px;
+    overflow: hidden;
+    display: none;
+  }
+
+  #resultadoTitulo {
+    background-color: #6fa84f;
+    color: white;
+    font-weight: bold;
+    padding: 8px 14px;
+    font-size: 15px;
+  }
+
+  #resultadoValor {
+    background-color: #e6f1de;
+    padding: 22px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 22px;
+    color: #222;
+  }
+</style>
+</head>
+<body>
+
+  <h1>Calculadora de distancia entre dos puntos</h1>
+
+  <div class="panel">
+    <div class="fila">
+
+      <div class="columna-izquierda">
+        <label for="dimensionalidad">Elija la dimensionalidad necesaria:</label><br><br>
+        <label>Dimensionalidad:
+          <select id="dimensionalidad">
+            <option value="2">2</option>
+            <option value="3">3</option>
+          </select>
+        </label>
+
+        <p>Introduzca las coordenadas de puntos.</p>
+
+        <div class="punto" id="filaA">
+          <span class="etiqueta">A:</span> (
+          <input type="text" class="coord-input" id="ax" placeholder="x">,
+          <input type="text" class="coord-input" id="ay" placeholder="y">,
+          <input type="text" class="coord-input" id="az" placeholder="z" style="display:none;">
+          )
+        </div>
+
+        <div class="punto" id="filaB">
+          <span class="etiqueta">B:</span> (
+          <input type="text" class="coord-input" id="bx" placeholder="x">,
+          <input type="text" class="coord-input" id="by" placeholder="y">,
+          <input type="text" class="coord-input" id="bz" placeholder="z" style="display:none;">
+          )
+        </div>
+      </div>
+
+      <div class="columna-derecha">
+        <div class="grafico">
+          <svg viewBox="0 0 200 160" width="100%" height="100%">
+            <line x1="35" y1="130" x2="165" y2="25" stroke="black" stroke-width="2"/>
+            <circle cx="165" cy="25" r="6" fill="black"/>
+            <circle cx="35" cy="130" r="6" fill="black"/>
+            <text x="172" y="20" font-size="16" font-weight="bold">A</text>
+            <text x="14" y="140" font-size="16" font-weight="bold">B</text>
+          </svg>
+        </div>
+      </div>
+
+    </div>
+
+    <button id="btnCalcular">Calcular longitud del segmento AB</button>
+
+    <div id="mensajeError"></div>
+  </div>
+
+  <div id="resultadoBox">
+    <div id="resultadoTitulo">Resultado:</div>
+    <div id="resultadoValor"></div>
+  </div>
+
+<script>
+  const selectDim = document.getElementById('dimensionalidad');
+  const inputAz = document.getElementById('az');
+  const inputBz = document.getElementById('bz');
+  const mensajeError = document.getElementById('mensajeError');
+  const resultadoBox = document.getElementById('resultadoBox');
+  const resultadoValor = document.getElementById('resultadoValor');
+
+  const todosLosInputs = ['ax', 'ay', 'az', 'bx', 'by', 'bz'].map(id => document.getElementById(id));
+
+  // Mostrar u ocultar el campo Z según la dimensionalidad elegida
+  selectDim.addEventListener('change', () => {
+    const esTresD = selectDim.value === '3';
+    inputAz.style.display = esTresD ? 'inline-block' : 'none';
+    inputBz.style.display = esTresD ? 'inline-block' : 'none';
+    ocultarResultado();
+    limpiarErrores();
+  });
+
+  function limpiarErrores() {
+    mensajeError.style.display = 'none';
+    mensajeError.textContent = '';
+    todosLosInputs.forEach(input => input.classList.remove('error'));
+  }
+
+  function ocultarResultado() {
+    resultadoBox.style.display = 'none';
+    resultadoValor.textContent = '';
+  }
+
+  function mostrarError(texto, inputsConError) {
+    mensajeError.textContent = texto;
+    mensajeError.style.display = 'block';
+    inputsConError.forEach(input => input.classList.add('error'));
+  }
+
+  // Valida que el texto ingresado sea un número mayor a cero.
+  // Devuelve el número si es válido, o null si no lo es.
+  function validarCoordenada(texto) {
+    if (texto.trim() === '') return null;
+    // Solo permite números (con punto decimal y signo negativo opcional)
+    if (!/^-?\d+(\.\d+)?$/.test(texto.trim())) return null;
+    const numero = parseFloat(texto);
+    if (numero <= 0) return null;
+    return numero;
+  }
+
+  document.getElementById('btnCalcular').addEventListener('click', () => {
+    limpiarErrores();
+    ocultarResultado();
+
+    const esTresD = selectDim.value === '3';
+    const idsAValidar = esTresD
+      ? ['ax', 'ay', 'az', 'bx', 'by', 'bz']
+      : ['ax', 'ay', 'bx', 'by'];
+
+    const valores = {};
+    const inputsConError = [];
+
+    idsAValidar.forEach(id => {
+      const input = document.getElementById(id);
+      const valor = validarCoordenada(input.value);
+      if (valor === null) {
+        inputsConError.push(input);
+      } else {
+        valores[id] = valor;
+      }
+    });
+
+    if (inputsConError.length > 0) {
+      mostrarError(
+        'Revisá los valores marcados: solo se permiten números mayores a cero (no se permiten letras, valores vacíos, cero ni negativos).',
+        inputsConError
+      );
+      return;
+    }
+
+    let distancia;
+    if (esTresD) {
+      distancia = Math.sqrt(
+        Math.pow(valores.bx - valores.ax, 2) +
+        Math.pow(valores.by - valores.ay, 2) +
+        Math.pow(valores.bz - valores.az, 2)
+      );
+    } else {
+      distancia = Math.sqrt(
+        Math.pow(valores.bx - valores.ax, 2) +
+        Math.pow(valores.by - valores.ay, 2)
+      );
+    }
+
+    resultadoValor.textContent = distancia;
+    resultadoBox.style.display = 'block';
+  });
+</script>
+
+</body>
+</html>
